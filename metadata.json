@@ -1,0 +1,213 @@
+{
+  "name": "Floating Ink",
+  "slug": "floating-ink",
+  "version": 1,
+  "description": "Ink clouds drifting through water \u2014 domain-warped FBM noise, layered with transparency, slowly evolving so the silhouettes never repeat.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "ink",
+    "fluid",
+    "fbm",
+    "smoke",
+    "premium"
+  ],
+  "category": "Premium",
+  "featured": true,
+  "poster": "/images/heroes/floating-ink.png",
+  "install": {
+    "package": "@crazygl/hero-floating-ink"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1100,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "interactive": true,
+    "supportsTransparency": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Ink in water.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "Three colour clouds, FBM-warped, slowly mixing \u2014 billows you can almost feel.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Domain warp</h2><p>FBM noise displaces FBM noise.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Layered transparency</h2><p>Three colour fields blend slowly.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Ink in water.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Ink",
+        "fields": [
+          {
+            "id": "transparent",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false,
+            "description": "Drop the water bg so the ink blooms float over the page bg."
+          },
+          {
+            "id": "waterColor",
+            "label": "Water",
+            "type": "color",
+            "default": "#020815",
+            "showWhen": {
+              "transparent": false
+            }
+          },
+          {
+            "id": "inkA",
+            "label": "Ink A",
+            "type": "color",
+            "default": "#4d18ff"
+          },
+          {
+            "id": "inkB",
+            "label": "Ink B",
+            "type": "color",
+            "default": "#ff3aa1"
+          },
+          {
+            "id": "inkC",
+            "label": "Ink C",
+            "type": "color",
+            "default": "#19e0ff"
+          },
+          {
+            "id": "density",
+            "label": "Density",
+            "type": "slider",
+            "default": 1,
+            "min": 0.2,
+            "max": 2.5,
+            "step": 0.05
+          },
+          {
+            "id": "scale",
+            "label": "Cloud scale",
+            "type": "slider",
+            "default": 1,
+            "min": 0.4,
+            "max": 3,
+            "step": 0.05
+          },
+          {
+            "id": "speed",
+            "label": "Drift speed",
+            "type": "slider",
+            "default": 0.4,
+            "min": 0,
+            "max": 2,
+            "step": 0.05
+          },
+          {
+            "id": "warp",
+            "label": "Warp amount",
+            "type": "slider",
+            "default": 1.4,
+            "min": 0,
+            "max": 3,
+            "step": 0.05
+          },
+          {
+            "id": "pointerInjection",
+            "label": "Pointer injection",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 2.5,
+            "step": 0.05
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading Font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
